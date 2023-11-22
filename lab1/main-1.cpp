@@ -68,18 +68,12 @@ int main()
     // MyString a4;
     // a4 = "hello";
     // std::cout << a4[2] << std::endl;
-
-    MyString a1, b1;
-    a1 = "abcd";
-    b1 = "abce";
-    std::cout << (a1 == b1) << (a1 != b1) << (a1 > b1) << (a1 >= b1) << (a1 < b1) << (a1 <= b1) << std::endl;
-    cout << a1 << " " << a1.size() << " " << a1.capacity() << endl;
-    cout << b1 << " " << b1.size() << " " << b1.capacity() << endl;
-    std::cout << "stopa" << endl;
-    delete &a1;
-    std::cout << "stopb" << endl;
-    delete &b1;
-    std::cout << "stop" << endl;
+    // MyString a1, b1;
+    // a1 = "abcd";
+    // b1 = "abce";
+    // std::cout << (a1 == b1) << (a1 != b1) << (a1 > b1) << (a1 >= b1) << (a1 < b1) << (a1 <= b1) << std::endl;
+    // cout << a1 << " " << a1.size() << " " << a1.capacity() << endl;
+    // cout << b1 << " " << b1.size() << " " << b1.capacity() << endl;
 
     return 0;
 }

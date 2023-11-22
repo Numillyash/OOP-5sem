@@ -48,6 +48,7 @@ public:
     char &operator[](size_t index);
 
     friend ostream &operator<<(ostream &os, const MyString &str);
+    friend istream &operator>>(istream &is, MyString &str);
 };
 
 MyString operator+(const MyString &lhs, const MyString &rhs);

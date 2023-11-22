@@ -75,9 +75,7 @@ MyString::MyString(const MyString &other) : _length(other._length), _capacity(ot
 
 MyString::~MyString()
 {
-    std::cout << "Destruct" << endl;
     delete[] _data;
-    std::cout << "Destructed" << endl;
 }
 
 const char *MyString::c_str() const
@@ -320,4 +318,15 @@ ostream &operator<<(ostream &os, const MyString &str)
     }
     os << (str).data();
     return os;
+}
+
+istream &operator>>(istream &is, MyString &str)
+{
+    const size_t bufferSize = 256;
+    char buffer[bufferSize];
+
+    is.getline(buffer, bufferSize);
+    str = MyString(buffer);
+
+    return is;
 }

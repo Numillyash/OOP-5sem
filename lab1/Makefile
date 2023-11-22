@@ -5,11 +5,18 @@ SOURCES=main-1.cpp MyString.cpp
 OBJECTS=$(SOURCES:.cpp=.o)
 EXECUTABLE=work.exe
 
-all: $(EXECUTABLE)
-	.\$(EXECUTABLE)
+all: clean build run
+	
+build: $(EXECUTABLE)
 
 $(EXECUTABLE): $(OBJECTS)
 	"$(CXX)" $(LDFLAGS) $(OBJECTS) -o $@
 
 %.o: %.cpp
 	$(CXX) $(CFLAGS) -c $< -o $@
+
+run: 
+	.\$(EXECUTABLE)
+
+clean: 
+	del $(OBJECTS) $(EXECUTABLE) 2> nul
