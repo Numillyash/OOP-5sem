@@ -9,6 +9,7 @@ private:
     char *_data;
     size_t _length;
     size_t _capacity;
+    int MyString::compare(const MyString &rhs) const;
 
 public:
     MyString();
@@ -30,9 +31,33 @@ public:
     void clear();
 
     MyString &operator+=(const MyString &rhs);
+    MyString &operator+=(const char *rhs);
+    MyString &operator+=(const string &rhs);
+
+    MyString &operator=(const char *rhs);
+    MyString &operator=(const string &rhs);
+    MyString &operator=(const char rhs);
+
+    bool operator==(const MyString &rhs) const;
+    bool operator!=(const MyString &rhs) const;
+    bool operator<(const MyString &rhs) const;
+    bool operator<=(const MyString &rhs) const;
+    bool operator>(const MyString &rhs) const;
+    bool operator>=(const MyString &rhs) const;
+
+    char &operator[](size_t index);
+
     friend ostream &operator<<(ostream &os, const MyString &str);
 };
 
 MyString operator+(const MyString &lhs, const MyString &rhs);
+MyString operator+(const MyString &lhs, const char *rhs);
+MyString operator+(const MyString &lhs, const string &rhs);
+// bool operator==(const MyString &lhs, const MyString &rhs);
+// bool operator!=(const MyString &lhs, const MyString &rhs);
+// bool operator<(const MyString &lhs, const MyString &rhs);
+// bool operator<=(const MyString &lhs, const MyString &rhs);
+// bool operator>(const MyString &lhs, const MyString &rhs);
+// bool operator>=(const MyString &lhs, const MyString &rhs);
 
 #endif // MYSTRING_H

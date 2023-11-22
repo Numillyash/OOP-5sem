@@ -2,9 +2,8 @@
 
 int main()
 {
-    MyString myString("Hello!");
-    cout << myString << endl;
-    // Example usage
+    /* Constructors */
+
     // MyString a1;
     // cout << a1 << " " << a1.size() << " " << a1.capacity() << endl;
 
@@ -28,9 +27,59 @@ int main()
     // MyString a8(a7);
     // cout << a8 << " " << a8.size() << " " << a8.capacity() << endl;
 
-    MyString a1("hel"), a2("lo"), a3;
-    a3 = a1 + a2;
-    cout << a1 << " " << a2 << " " << a3 << endl;
+    /* Operators 1 */
+
+    // MyString a1("hel"), a2("lo"), a3;
+    // a3 = a1 + a2;
+    // cout << a1 << " " << a2 << " " << a3 << endl;
+
+    // MyString a4("hel"), a5;
+    // a5 = a4 + "lo";
+    // std::cout << a4 << " " << a5 << std::endl;
+
+    // MyString a6("hel"), a7;
+    // std::string s1 = "lo";
+    // a7 = a6 + s1;
+    // std::cout << a6 << " " << a7 << std::endl;
+
+    /* Operators 2 */
+
+    // MyString a1("hel"), a2("lo");
+    // a1 += a2;
+    // std::cout << a1 << " " << a2 << std::endl;
+
+    // MyString a3("hel");
+    // std::string s1 = "lo";
+    // a3 += s1;
+    // std::cout << a3 << std::endl;
+
+    /* Operators 3 */
+
+    // MyString a1;
+    // a1 = "hello";
+    // std::cout << a1 << std::endl;
+    // MyString a2;
+    // std::string s1 = "hello";
+    // a2 = s1;
+    // std::cout << a2 << std::endl;
+    // MyString a3;
+    // a3 = '!';
+    // std::cout << a3 << std::endl;
+    // MyString a4;
+    // a4 = "hello";
+    // std::cout << a4[2] << std::endl;
+
+    MyString a1, b1;
+    a1 = "abcd";
+    b1 = "abce";
+    std::cout << (a1 == b1) << (a1 != b1) << (a1 > b1) << (a1 >= b1) << (a1 < b1) << (a1 <= b1) << std::endl;
+    cout << a1 << " " << a1.size() << " " << a1.capacity() << endl;
+    cout << b1 << " " << b1.size() << " " << b1.capacity() << endl;
+    std::cout << "stopa" << endl;
+    delete &a1;
+    std::cout << "stopb" << endl;
+    delete &b1;
+    std::cout << "stop" << endl;
 
     return 0;
 }

@@ -75,7 +75,9 @@ MyString::MyString(const MyString &other) : _length(other._length), _capacity(ot
 
 MyString::~MyString()
 {
+    std::cout << "Destruct" << endl;
     delete[] _data;
+    std::cout << "Destructed" << endl;
 }
 
 const char *MyString::c_str() const
@@ -137,6 +139,40 @@ MyString operator+(const MyString &lhs, const MyString &rhs)
     return result;
 }
 
+MyString operator+(const MyString &lhs, const char *rhs)
+{
+    MyString result = lhs;        // Копируем левую часть
+    MyString add = MyString(rhs); // Инициализируем добавочное значение
+    result += add;                // Добавляем правую часть
+    delete &add;                  // Удаляем лишний обьект
+    return result;
+}
+
+MyString operator+(const MyString &lhs, const string &rhs)
+{
+    MyString result = lhs;        // Копируем левую часть
+    MyString add = MyString(rhs); // Инициализируем добавочное значение
+    result += add;                // Добавляем правую часть
+    delete &add;                  // Удаляем лишний обьект
+    return result;
+}
+
+MyString &MyString::operator+=(const char *rhs)
+{
+    MyString add = MyString(rhs); // Инициализируем добавочное значение
+    *this += add;                 // Добавляем правую часть
+    delete &add;                  // Удаляем лишний обьект
+    return *this;
+}
+
+MyString &MyString::operator+=(const string &rhs)
+{
+    MyString add = MyString(rhs); // Инициализируем добавочное значение
+    *this += add;                 // Добавляем правую часть
+    delete &add;                  // Удаляем лишний обьект
+    return *this;
+}
+
 MyString &MyString::operator+=(const MyString &rhs)
 {
     size_t newLength = _length + rhs._length;
@@ -166,13 +202,122 @@ MyString &MyString::operator+=(const MyString &rhs)
     return *this;
 }
 
+MyString &MyString::operator=(const char *rhs)
+{
+    (*this).clear();
+    (*this)._length = 0;
+    while (rhs[(*this)._length] != '\0')
+    {
+        ++((*this)._length);
+    }
+
+    (*this)._capacity = (*this)._length + 1;
+    (*this)._data = new char[(*this)._capacity];
+
+    for (size_t i = 0; i < (*this)._capacity; ++i)
+    {
+        (*this)._data[i] = rhs[i];
+    }
+    return *this;
+}
+
+MyString &MyString::operator=(const string &rhs)
+{
+    (*this).clear();
+    (*this)._length = (rhs).length();
+
+    (*this)._capacity = (*this)._length + 1;
+    (*this)._data = new char[(*this)._capacity];
+
+    for (size_t i = 0; i < (*this)._capacity; ++i)
+    {
+        (*this)._data[i] = rhs[i];
+    }
+    return *this;
+}
+
+MyString &MyString::operator=(const char rhs)
+{
+    (*this).clear();
+    *this = MyString(1, rhs);
+    return *this;
+}
+
+char &MyString::operator[](size_t index)
+{
+    if (index < _length)
+    {
+        return _data[index];
+    }
+    else
+    {
+        throw std::out_of_range("Index our of range");
+        return _data[0];
+    }
+}
+
+int MyString::compare(const MyString &rhs) const
+{
+    size_t minLen = std::min((*this).length(), rhs.length());
+    for (size_t i = 0; i < minLen; ++i)
+    {
+        if ((*this).data()[i] < rhs.data()[i])
+        {
+            return -1;
+        }
+        else if ((*this).data()[i] > rhs.data()[i])
+        {
+            return 1;
+        }
+    }
+    if ((*this).length() < rhs.length())
+    {
+        return -1;
+    }
+    else if ((*this).length() > rhs.length())
+    {
+        return 1;
+    }
+    return 0;
+}
+
+bool MyString::operator==(const MyString &rhs) const
+{
+    return (*this).compare(rhs) == 0 ? true : false;
+}
+
+bool MyString::operator!=(const MyString &rhs) const
+{
+    return (*this).compare(rhs) != 0 ? true : false;
+}
+
+bool MyString::operator<(const MyString &rhs) const
+{
+    return (*this).compare(rhs) < 0 ? true : false;
+}
+
+bool MyString::operator<=(const MyString &rhs) const
+{
+    return (*this).compare(rhs) <= 0 ? true : false;
+}
+
+bool MyString::operator>(const MyString &rhs) const
+{
+    return (*this).compare(rhs) > 0 ? true : false;
+}
+
+bool MyString::operator>=(const MyString &rhs) const
+{
+    return (*this).compare(rhs) >= 0 ? true : false;
+}
+
 ostream &operator<<(ostream &os, const MyString &str)
 {
-    if (str.empty())
+    if ((str).empty())
     {
         os << "";
         return os;
     }
-    os << str.data();
+    os << (str).data();
     return os;
 }
