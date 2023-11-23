@@ -9,7 +9,7 @@ private:
     char *_data;
     size_t _length;
     size_t _capacity;
-    int MyString::compare(const MyString &rhs) const;
+    int compare(const MyString &rhs) const;
 
 public:
     MyString();
@@ -54,11 +54,5 @@ public:
 MyString operator+(const MyString &lhs, const MyString &rhs);
 MyString operator+(const MyString &lhs, const char *rhs);
 MyString operator+(const MyString &lhs, const string &rhs);
-// bool operator==(const MyString &lhs, const MyString &rhs);
-// bool operator!=(const MyString &lhs, const MyString &rhs);
-// bool operator<(const MyString &lhs, const MyString &rhs);
-// bool operator<=(const MyString &lhs, const MyString &rhs);
-// bool operator>(const MyString &lhs, const MyString &rhs);
-// bool operator>=(const MyString &lhs, const MyString &rhs);
 
 #endif // MYSTRING_H

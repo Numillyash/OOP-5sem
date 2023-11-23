@@ -1,9 +1,27 @@
-CXX="C:\Program Files\LLVM\bin\clang++"
-CFLAGS=-g -Wall -Wextra -O0
+PROGRAMM_NAME=lab_1
+
+ifeq ($(OS),Windows_NT)
+    # Команды для Windows
+    CXX="C:\Program Files\LLVM\bin\clang++"
+	DELETE_COMMAND=del
+	DELETE_END="2> nul"
+	EXECUTABLE=${PROGRAMM_NAME}.exe
+	RUN_CMD = .\$(EXECUTABLE)
+else
+    # Команды для Unix-подобных систем
+    CXX=clang++
+	DELETE_COMMAND=rm -f
+	DELETE_END=
+	EXECUTABLE=${PROGRAMM_NAME}.elf
+	RUN_CMD = ./$(EXECUTABLE)
+endif
+
+
+
+CFLAGS=-Wall -Wextra -O3
 LDFLAGS=
 SOURCES=main-1.cpp MyString.cpp
 OBJECTS=$(SOURCES:.cpp=.o)
-EXECUTABLE=work.exe
 
 all: clean build run
 	
@@ -16,7 +34,6 @@ $(EXECUTABLE): $(OBJECTS)
 	$(CXX) $(CFLAGS) -c $< -o $@
 
 run: 
-	.\$(EXECUTABLE)
-
+	${RUN_CMD}
 clean: 
-	del $(OBJECTS) $(EXECUTABLE) 2> nul
+	$(DELETE_COMMAND) $(OBJECTS) $(EXECUTABLE) $(DELETE_END)
