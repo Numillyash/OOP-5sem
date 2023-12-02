@@ -83,6 +83,17 @@ public:
     MyString substr(size_t index) const;
     MyString substr(size_t index, size_t count) const;
 #pragma endregion
+
+#pragma region Find
+    // Методы для поиска подстроки
+    size_t find(const char *str) const;
+    size_t find(const char *str, size_t index) const;
+    size_t find(const std::string &str) const;
+    size_t find(const std::string &str, size_t index) const;
+
+    // Константа, используемая для обозначения "подстрока не найдена"
+    static const size_t npos = static_cast<size_t>(-1);
+#pragma endregion
 };
 
 MyString operator+(const MyString &lhs, const MyString &rhs);

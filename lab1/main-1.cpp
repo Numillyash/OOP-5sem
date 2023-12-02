@@ -156,5 +156,18 @@ int main()
     // MyString a4 = a3.substr(6, 7);
     // std::cout << a4 << std::endl; // Вывод: amazing
 
+    /* Find */
+    MyString a = "hello amazing world amazing";
+    int i;
+    i = a.find("amazing");
+    std::cout << i << std::endl;
+    i = a.find("amazing", 7);
+    std::cout << i << std::endl;
+    std::string s = "amazing";
+    i = a.find(s);
+    std::cout << i << std::endl;
+    i = a.find(s, 7);
+    std::cout << i << std::endl;
+
     return 0;
 }

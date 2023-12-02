@@ -543,3 +543,49 @@ MyString MyString::substr(size_t index, size_t count) const
     return result;
 }
 #pragma endregion
+
+#pragma region Find
+size_t MyString::find(const char *str) const
+{
+    return find(str, 0);
+}
+
+size_t MyString::find(const char *str, size_t index) const
+{
+    if (index >= _length)
+    {
+        return npos; // Возвращаем константу npos, если index выходит за пределы строки
+    }
+
+    size_t strLen = strlen(str);
+
+    for (size_t i = index; i <= _length - strLen; ++i)
+    {
+        size_t j;
+        for (j = 0; j < strLen; ++j)
+        {
+            if (_data[i + j] != str[j])
+            {
+                break;
+            }
+        }
+
+        if (j == strLen)
+        {
+            return i; // Нашли вхождение
+        }
+    }
+
+    return npos; // Не найдено
+}
+
+size_t MyString::find(const std::string &str) const
+{
+    return find(str.c_str(), 0);
+}
+
+size_t MyString::find(const std::string &str, size_t index) const
+{
+    return find(str.c_str(), index);
+}
+#pragma endregion
