@@ -75,5 +75,16 @@ int main()
     // cout << a1 << " " << a1.size() << " " << a1.capacity() << endl;
     // cout << b1 << " " << b1.size() << " " << b1.capacity() << endl;
 
+    /* Insert */
+    MyString a1 = "aaaaa";
+    a1.insert(0, 1, '!');
+    std::cout << a1 << std::endl;
+    a1.insert(3, 2, '@');
+    std::cout << a1 << std::endl;
+    cout << a1 << " " << a1.size() << " " << a1.capacity() << endl;
+    cout << "INTS: ";
+    for (int i = 0; i < a1.size(); i++)
+        cout << (int)a1[i] << " ";
+    cout << endl;
     return 0;
 }

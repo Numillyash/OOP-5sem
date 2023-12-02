@@ -330,3 +330,55 @@ istream &operator>>(istream &is, MyString &str)
 
     return is;
 }
+
+// Реализация метода insert
+void MyString::insert(size_t index, size_t count, char ch)
+{
+    if (index > _length)
+    {
+        throw std::out_of_range("Index out of range");
+    }
+
+    size_t newLength = _length + count;
+    if (newLength >= _capacity)
+    {
+        cout << endl;
+        // Если не хватает места, увеличиваем capacity
+        char *newData = new char[newLength + 1];
+        for (size_t i = 0; i < index; ++i)
+        {
+            newData[i] = _data[i];
+            cout << (int)newData[i] << " ";
+        }
+        for (size_t i = 0; i < count; ++i)
+        {
+            newData[index + i] = ch;
+            cout << newData[index + i] << " ";
+        }
+        for (size_t i = index; i <= _length; ++i)
+        {
+            newData[count + i] = _data[i];
+            cout << (int)newData[index + count + i] << " ";
+        }
+        cout << endl;
+        delete[] _data;
+        _data = newData;
+        _capacity = newLength + 1;
+    }
+    else
+    {
+        // Если места достаточно, просто сдвигаем символы
+        for (size_t i = _length + count; i > index + count; --i)
+        {
+            _data[i - 1] = _data[i - 1 - count];
+        }
+        for (size_t i = 0; i < count; ++i)
+        {
+            _data[index + i] = ch;
+        }
+    }
+
+    _length = newLength;
+    _data[_length] = '\0';
+    cout << _data << endl;
+}

@@ -12,6 +12,8 @@ private:
     int compare(const MyString &rhs) const;
 
 public:
+    /* Constructors */
+
     MyString();
     MyString(const char *str);
     MyString(initializer_list<char> charList);
@@ -20,6 +22,8 @@ public:
     MyString(size_t count, char ch);
     MyString(const MyString &other);
     ~MyString();
+
+    /* Operators */
 
     const char *c_str() const;
     const char *data() const;
@@ -49,6 +53,9 @@ public:
 
     friend ostream &operator<<(ostream &os, const MyString &str);
     friend istream &operator>>(istream &is, MyString &str);
+
+    /* Insert */
+    void insert(size_t index, size_t count, char ch);
 };
 
 MyString operator+(const MyString &lhs, const MyString &rhs);
