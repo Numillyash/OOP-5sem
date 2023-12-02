@@ -455,5 +455,42 @@ void MyString::erase(size_t index, size_t count)
 #pragma endregion
 
 #pragma region Append
+void MyString::append(size_t count, char ch)
+{
+    MyString add(count, ch); // Создаем строку с добавочными символами
+    *this += add;            // Добавляем содержимое созданной строки
+    delete &add;
+}
+void MyString::append(const char *str)
+{
+    *this += str;
+}
+void MyString::append(const char *str, size_t index, size_t count)
+{
+    size_t strLength = strlen(str);
+
+    // Проверяем, не выходит ли index за пределы строки
+    if (index >= strLength || index + count > strLength)
+    {
+        throw std::out_of_range("Index out of range");
+    }
+
+    MyString substring(str, index + count);
+    substring.erase(0, index);
+    // Добавляем подстроку к текущей строке
+    *this += substring;
+    delete &substring;
+}
+void MyString::append(const std::string &str)
+{
+    *this += str.c_str();
+}
+void MyString::append(const std::string &str, size_t index, size_t count)
+{
+    (*this).append(str.c_str(), index, count);
+}
+#pragma endregion
+
+#pragma region Replace
 
 #pragma endregion
