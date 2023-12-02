@@ -105,6 +105,38 @@ int main()
     // cout << a1 << " " << a1.size() << " " << a1.capacity() << endl;
 
     /* Append */
+    // MyString a1;
+    // a1.clear();
+    // a1.append(3, '!');
+    // std::cout << a1 << std::endl;
+    // a1.append(3, '@');
+    // std::cout << a1 << std::endl;
+    // MyString a2;
+    // a2.clear();
+    // a2.append("Hello ");
+    // std::cout << a2 << std::endl;
+    // a2.append("world");
+    // std::cout << a2 << std::endl;
+    // MyString a3;
+    // a3.clear();
+    // a3.append("Hello world", 0, 6);
+    // std::cout << a3 << std::endl;
+    // a3.append("Hello world", 6, 5);
+    // std::cout << a3 << std::endl;
+    // MyString a4;
+    // std::string s1 = "Hello ", s2 = "world";
+    // a4.clear();
+    // a4.append(s1);
+    // std::cout << a4 << std::endl;
+    // a4.append(s2);
+    // std::cout << a4 << std::endl;
+    // MyString a5;
+    // std::string s3 = "Hello world";
+    // a5.clear();
+    // a5.append(s3, 0, 6);
+    // std::cout << a5 << std::endl;
+    // a5.append(s3, 6, 5);
+    // std::cout << a5 << std::endl;
 
     return 0;
 }

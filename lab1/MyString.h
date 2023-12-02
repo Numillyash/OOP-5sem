@@ -67,6 +67,14 @@ public:
 #pragma endregion
 
 #pragma region Append
+    void append(size_t count, char ch);
+    void append(const char *str);
+    void append(const char *str, size_t index, size_t count);
+    void append(const std::string &str);
+    void append(const std::string &str, size_t index, size_t count);
+#pragma endregion
+
+#pragma region Replace
 
 #pragma endregion
 };
