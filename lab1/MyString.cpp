@@ -510,3 +510,36 @@ void MyString::replace(size_t index, size_t count, const std::string &str)
     insert(index, str.c_str());
 }
 #pragma endregion
+
+#pragma region Substr
+MyString MyString::substr(size_t index) const
+{
+    // Проверяем, не выходит ли index за пределы строки
+    if (index >= _length)
+    {
+        throw std::out_of_range("Index out of range");
+    }
+
+    // Создаем новую строку для подстроки
+    MyString result = MyString(*this);
+    result.erase(0, index);
+    result.shrink_to_fit();
+    return result;
+}
+
+MyString MyString::substr(size_t index, size_t count) const
+{
+    // Проверяем, не выходит ли index за пределы строки
+    if (index >= _length)
+    {
+        throw std::out_of_range("Index out of range");
+    }
+
+    // Создаем новую строку для подстроки
+    MyString result = MyString(*this);
+    result.erase(0, index);
+    result.erase(count, result.length() - count);
+    result.shrink_to_fit();
+    return result;
+}
+#pragma endregion

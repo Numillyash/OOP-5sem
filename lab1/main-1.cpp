@@ -147,5 +147,14 @@ int main()
     // a2.replace(6, 7, s1);
     // std::cout << a2 << std::endl;
 
+    /* Substr */
+    // MyString a1 = "hello_amazing_world";
+    // MyString a2 = a1.substr(6);
+    // std::cout << a2 << std::endl; // Вывод: amazing world
+
+    // MyString a3 = "hello_amazing_world";
+    // MyString a4 = a3.substr(6, 7);
+    // std::cout << a4 << std::endl; // Вывод: amazing
+
     return 0;
 }
