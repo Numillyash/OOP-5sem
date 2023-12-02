@@ -78,6 +78,11 @@ public:
     void replace(size_t index, size_t count, const char *str);
     void replace(size_t index, size_t count, const std::string &str);
 #pragma endregion
+
+#pragma region Substr
+    MyString substr(size_t index) const;
+    MyString substr(size_t index, size_t count) const;
+#pragma endregion
 };
 
 MyString operator+(const MyString &lhs, const MyString &rhs);
