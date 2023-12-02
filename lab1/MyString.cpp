@@ -492,5 +492,21 @@ void MyString::append(const std::string &str, size_t index, size_t count)
 #pragma endregion
 
 #pragma region Replace
+void MyString::replace(size_t index, size_t count, const char *str)
+{
+    // Удаляем указанное количество символов начиная с указанной позиции
+    erase(index, count);
 
+    // Вставляем новую строку в освободившееся место
+    insert(index, str);
+}
+
+void MyString::replace(size_t index, size_t count, const std::string &str)
+{
+    // Удаляем указанное количество символов начиная с указанной позиции
+    erase(index, count);
+
+    // Вставляем новую строку в освободившееся место
+    insert(index, str.c_str());
+}
 #pragma endregion
