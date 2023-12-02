@@ -75,7 +75,8 @@ public:
 #pragma endregion
 
 #pragma region Replace
-
+    void replace(size_t index, size_t count, const char *str);
+    void replace(size_t index, size_t count, const std::string &str);
 #pragma endregion
 };
 

@@ -138,5 +138,14 @@ int main()
     // a5.append(s3, 6, 5);
     // std::cout << a5 << std::endl;
 
+    /* Replace */
+    // MyString a1 = "hello amazing world";
+    // a1.replace(6, 7, "wonderful");
+    // std::cout << a1 << std::endl;
+    // MyString a2 = "hello amazing world";
+    // std::string s1 = "wonderful";
+    // a2.replace(6, 7, s1);
+    // std::cout << a2 << std::endl;
+
     return 0;
 }
