@@ -76,15 +76,35 @@ int main()
     // cout << b1 << " " << b1.size() << " " << b1.capacity() << endl;
 
     /* Insert */
-    MyString a1 = "aaaaa";
-    a1.insert(0, 1, '!');
-    std::cout << a1 << std::endl;
-    a1.insert(3, 2, '@');
-    std::cout << a1 << std::endl;
-    cout << a1 << " " << a1.size() << " " << a1.capacity() << endl;
-    cout << "INTS: ";
-    for (int i = 0; i < a1.size(); i++)
-        cout << (int)a1[i] << " ";
-    cout << endl;
+    // MyString a1 = "aaaaa";
+    // a1.insert(0, 1, '!');
+    // std::cout << a1 << std::endl;
+    // a1.insert(3, 2, '@');
+    // std::cout << a1 << std::endl;
+    // // cout << a1 << " " << a1.size() << " " << a1.capacity() << endl;
+    // MyString a2 = "aaaaa";
+    // a2.insert(1, "@@@@@");
+    // std::cout << a2 << std::endl;
+    // MyString a3 = "aaaaa";
+    // a3.insert(1, "@@@@@", 2);
+    // std::cout << a3 << std::endl;
+    // MyString a4 = "aaaaa";
+    // std::string s1 = "@@@@@";
+    // a4.insert(1, s1);
+    // std::cout << a4 << std::endl;
+    // MyString a5 = "aaaaa";
+    // std::string s2 = "@@@@@";
+    // a5.insert(1, s2, 2);
+    // std::cout << a5 << std::endl;
+
+    /* Erase */
+    // MyString a1("Hello world!");
+    // a1.erase(5, 6);
+    // cout << a1 << " " << a1.size() << " " << a1.capacity() << endl;
+    // a1.shrink_to_fit();
+    // cout << a1 << " " << a1.size() << " " << a1.capacity() << endl;
+
+    /* Append */
+
     return 0;
 }

@@ -1,5 +1,7 @@
 #include "MyString.h"
 
+#pragma region Constructors
+
 MyString::MyString() : _data(nullptr), _length(0), _capacity(0) {}
 
 MyString::MyString(const char *str)
@@ -77,6 +79,10 @@ MyString::~MyString()
 {
     delete[] _data;
 }
+
+#pragma endregion
+
+#pragma region Operators
 
 const char *MyString::c_str() const
 {
@@ -331,6 +337,9 @@ istream &operator>>(istream &is, MyString &str)
     return is;
 }
 
+#pragma endregion
+
+#pragma region Insert
 // Реализация метода insert
 void MyString::insert(size_t index, size_t count, char ch)
 {
@@ -342,25 +351,20 @@ void MyString::insert(size_t index, size_t count, char ch)
     size_t newLength = _length + count;
     if (newLength >= _capacity)
     {
-        cout << endl;
         // Если не хватает места, увеличиваем capacity
         char *newData = new char[newLength + 1];
         for (size_t i = 0; i < index; ++i)
         {
             newData[i] = _data[i];
-            cout << (int)newData[i] << " ";
         }
         for (size_t i = 0; i < count; ++i)
         {
             newData[index + i] = ch;
-            cout << newData[index + i] << " ";
         }
         for (size_t i = index; i <= _length; ++i)
         {
             newData[count + i] = _data[i];
-            cout << (int)newData[index + count + i] << " ";
         }
-        cout << endl;
         delete[] _data;
         _data = newData;
         _capacity = newLength + 1;
@@ -380,5 +384,76 @@ void MyString::insert(size_t index, size_t count, char ch)
 
     _length = newLength;
     _data[_length] = '\0';
-    cout << _data << endl;
 }
+
+void MyString::insert(size_t index, const char *str)
+{
+    if (index > _length)
+    {
+        throw std::out_of_range("Index out of range");
+    }
+
+    size_t strLength = std::strlen(str);
+    for (size_t i = 0; i < strLength; ++i)
+    {
+        insert(index + i, 1, str[i]);
+    }
+}
+
+void MyString::insert(size_t index, const char *str, size_t count)
+{
+    if (index > _length)
+    {
+        throw std::out_of_range("Index out of range");
+    }
+
+    size_t strLength = std::strlen(str);
+    if (count > strLength)
+    {
+        throw std::out_of_range("Index out of range");
+    }
+
+    for (size_t i = 0; i < count; ++i)
+    {
+        insert(index + i, 1, str[i]);
+    }
+}
+
+void MyString::insert(size_t index, const std::string &str)
+{
+    // Вставляем содержимое std::string в указанную позицию
+    insert(index, str.c_str());
+}
+
+void MyString::insert(size_t index, const std::string &str, size_t count)
+{
+    insert(index, str.c_str(), count);
+}
+
+#pragma endregion
+
+#pragma region Erase
+void MyString::erase(size_t index, size_t count)
+{
+    if (index >= _length)
+    {
+        throw std::out_of_range("Index out of range");
+    }
+
+    // Ограничиваем значение count, чтобы не выйти за пределы строки
+    count = std::min(count, _length - index);
+
+    // Сдвигаем символы влево, чтобы удалить count символов
+    for (size_t i = index; i < _length - count; ++i)
+    {
+        _data[i] = _data[i + count];
+    }
+
+    _length -= count;
+    _data[_length] = '\0';
+}
+#pragma endregion
+
+#pragma region Append
+
+#pragma endregion

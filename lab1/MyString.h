@@ -12,8 +12,7 @@ private:
     int compare(const MyString &rhs) const;
 
 public:
-    /* Constructors */
-
+#pragma region Constructors
     MyString();
     MyString(const char *str);
     MyString(initializer_list<char> charList);
@@ -22,9 +21,9 @@ public:
     MyString(size_t count, char ch);
     MyString(const MyString &other);
     ~MyString();
+#pragma endregion
 
-    /* Operators */
-
+#pragma region Operators
     const char *c_str() const;
     const char *data() const;
     size_t length() const;
@@ -53,9 +52,23 @@ public:
 
     friend ostream &operator<<(ostream &os, const MyString &str);
     friend istream &operator>>(istream &is, MyString &str);
+#pragma endregion
 
-    /* Insert */
+#pragma region Insert
     void insert(size_t index, size_t count, char ch);
+    void insert(size_t index, const char *str);
+    void insert(size_t index, const char *str, size_t count);
+    void insert(size_t index, const std::string &str);
+    void insert(size_t index, const std::string &str, size_t count);
+#pragma endregion
+
+#pragma region Erase
+    void erase(size_t index, size_t count);
+#pragma endregion
+
+#pragma region Append
+
+#pragma endregion
 };
 
 MyString operator+(const MyString &lhs, const MyString &rhs);
