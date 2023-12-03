@@ -3,3 +3,21 @@
 *.exe
 *.elf
 *.docx
+
+# vs files
+*.db
+*.suo
+*.ipch
+*.obj
+*.tlog
+*.vcxproj*
+*.ilk
+*.vsidx
+*.pdb
+*.log
+*.idb
+*.lock
+*.recipe
+*.iobj
+*.ipdb
+*.lib
