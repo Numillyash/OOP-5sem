@@ -1,5 +1,18 @@
 #include "MyString.h"
 
+#pragma region UnitTesting
+
+#define CATCH_CONFIG_MAIN
+#include "catch_amalgamated.hpp"
+
+TEST_CASE("MyString constructor initializes empty string", "[MyString]")
+{
+    MyString str;
+    REQUIRE(str.length() == 0);
+}
+
+#pragma endregion
+
 #pragma region Constructors
 
 MyString::MyString() : _data(nullptr), _length(0), _capacity(0) {}

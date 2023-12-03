@@ -14,13 +14,11 @@ else
 	DELETE_END=
 	EXECUTABLE=${PROGRAMM_NAME}.elf
 	RUN_CMD = ./$(EXECUTABLE)
-endif
-
-
+endif	
 
 CFLAGS=-Wall -Wextra -O3
 LDFLAGS=
-SOURCES=main-1.cpp MyString.cpp
+SOURCES=main-1.cpp MyString.cpp catch_amalgamated.cpp
 OBJECTS=$(SOURCES:.cpp=.o)
 
 all: clean build run
@@ -36,4 +34,4 @@ $(EXECUTABLE): $(OBJECTS)
 run: 
 	${RUN_CMD}
 clean: 
-	$(DELETE_COMMAND) $(OBJECTS) $(EXECUTABLE) $(DELETE_END)
+	$(DELETE_COMMAND) $(OBJECTS) $(EXECUTABLE) $(SOURCES:.cpp=.o) $(DELETE_END)
