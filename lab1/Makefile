@@ -18,7 +18,7 @@ endif
 
 CFLAGS=-Wall -Wextra -O3
 LDFLAGS=
-SOURCES=main-1.cpp MyString.cpp catch_amalgamated.cpp
+SOURCES=main-1.cpp MyString.cpp catch_amalgamated.cpp tests.cpp
 OBJECTS=$(SOURCES:.cpp=.o)
 
 all: clean build run
