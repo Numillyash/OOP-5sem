@@ -48,6 +48,21 @@ MyString::MyString(const string &str) : _length(str.size()), _capacity(str.size(
 
 MyString::MyString(const char *str, size_t count) : _length(count), _capacity(count + 1)
 {
+    // Find the end of the input string
+    size_t endOfString = 0;
+    while (str[endOfString] != '\0')
+    {
+        ++endOfString;
+    }
+
+    // If count is greater than the length of the input string, truncate it
+    if (count > endOfString)
+    {
+        count = endOfString;
+        _capacity = count + 1;
+        _length = count;
+    }
+
     _data = new char[_capacity];
     for (size_t i = 0; i < count; ++i)
     {
@@ -116,16 +131,19 @@ size_t MyString::capacity() const
 
 void MyString::shrink_to_fit()
 {
-    char *newData = new char[_length + 1];
-    for (size_t i = 0; i < _length; ++i)
+    if (_capacity != 0)
     {
-        newData[i] = _data[i];
-    }
-    newData[_length] = '\0';
+        char *newData = new char[_length + 1];
+        for (size_t i = 0; i < _length; ++i)
+        {
+            newData[i] = _data[i];
+        }
+        newData[_length] = '\0';
 
-    delete[] _data;
-    _data = newData;
-    _capacity = _length + 1;
+        delete[] _data;
+        _data = newData;
+        _capacity = _length + 1;
+    }
 }
 
 void MyString::clear()
