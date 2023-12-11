@@ -166,7 +166,6 @@ MyString operator+(const MyString &lhs, const char *rhs)
     MyString result = lhs;        // Копируем левую часть
     MyString add = MyString(rhs); // Инициализируем добавочное значение
     result += add;                // Добавляем правую часть
-    delete &add;                  // Удаляем лишний обьект
     return result;
 }
 
@@ -175,15 +174,13 @@ MyString operator+(const MyString &lhs, const string &rhs)
     MyString result = lhs;        // Копируем левую часть
     MyString add = MyString(rhs); // Инициализируем добавочное значение
     result += add;                // Добавляем правую часть
-    delete &add;                  // Удаляем лишний обьект
     return result;
 }
 
 MyString &MyString::operator+=(const char *rhs)
 {
-    MyString add = MyString(rhs); // Инициализируем добавочное значение
-    *this += add;                 // Добавляем правую часть
-    delete &add;                  // Удаляем лишний обьект
+    MyString add(rhs); // Инициализируем добавочное значение
+    *this += add;      // Добавляем правую часть
     return *this;
 }
 
@@ -191,7 +188,6 @@ MyString &MyString::operator+=(const string &rhs)
 {
     MyString add = MyString(rhs); // Инициализируем добавочное значение
     *this += add;                 // Добавляем правую часть
-    delete &add;                  // Удаляем лишний обьект
     return *this;
 }
 
