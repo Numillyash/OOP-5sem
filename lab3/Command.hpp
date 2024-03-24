@@ -1,46 +1,62 @@
-class ICommand {
+#ifndef COMMAND_H
+#define COMMAND_H
+
+// Здесь поместите объявления классов, функций и других элементов вашего Command
+
+class ICommand
+{
 public:
 	virtual void Execute() = 0;
 	virtual void Undo() = 0;
 	virtual bool get() = 0;
 };
 
-class ShowLine : public ICommand{
+class ShowLine : public ICommand
+{
 public:
 	bool state = false;
-	ShowLine() {
+	ShowLine()
+	{
 		this->state = false;
 	}
 
-	void Execute() override{
+	void Execute() override
+	{
 		this->state = true;
 	}
 
-	void Undo() override{
+	void Undo() override
+	{
 		this->state = false;
 	}
-	bool get() override {
+	bool get() override
+	{
 		return this->state;
 	}
 };
 
-class Command {
+class Command
+{
 public:
-	ICommand* comd = nullptr;
-	Command() {
-
+	ICommand *comd = nullptr;
+	Command()
+	{
 	}
 
-	Command(ICommand* cmd) {
+	Command(ICommand *cmd)
+	{
 		this->comd = cmd;
 	}
 
-	void onCommand() {
+	void onCommand()
+	{
 		this->comd->Execute();
 	}
 
-	void offCommand() {
+	void offCommand()
+	{
 		this->comd->Undo();
 	}
 };
 
+#endif // COMMAND_H
