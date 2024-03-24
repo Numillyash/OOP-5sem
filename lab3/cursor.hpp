@@ -1,11 +1,12 @@
 #ifndef _CURSOR_
 #define _CURSOR_
-#define _SILENCE_EXPERIMENTAL_FILESYSTEM_DEPRECATION_WARNING 
+#define _SILENCE_EXPERIMENTAL_FILESYSTEM_DEPRECATION_WARNING
 
-
-class Cursor {
+class Cursor
+{
 private:
     int x_{0}, y_{0};
+
 public:
     int get_x() const
     {
@@ -23,6 +24,5 @@ public:
     Cursor() = default;
     ~Cursor() = default;
 };
-
 
 #endif

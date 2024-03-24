@@ -4,7 +4,7 @@
 // Здесь поместите объявления классов, функций и других элементов вашего View
 
 #include "MyString.hpp"
-#include "adapter.hpp"
+#include "Adapter.hpp"
 #include <vector>
 #include <algorithm>
 #include "Command.hpp"

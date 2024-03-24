@@ -3,8 +3,8 @@
 
 // Здесь поместите объявления классов, функций и других элементов вашего Model
 
-#include "cursor.hpp"
-#include "view.hpp"
+#include "Cursor.hpp"
+#include "View.hpp"
 #include <fstream>
 #include <experimental/filesystem>
 

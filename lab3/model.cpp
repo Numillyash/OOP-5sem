@@ -1,4 +1,4 @@
-#include "model.hpp"
+#include "Model.hpp"
 
 Model::Model()
 {
@@ -7,17 +7,17 @@ Model::Model()
 	this->cmd = nn;
 	int __ = 0;
 }
-// какой мод установлен
+// пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 WorkingMode Model::currentMode() const
 {
 	return mode_;
 }
-// ввывод команды в командной строке
+// пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
 void Model::cmdModeProc(MyString userWrite)
 {
 	screen_.display(screen_content_, screen_idx_, cursor_, currentMode(), file_idx_, total_, cmd, true, userWrite);
 }
-// определение нудно ли сохранять файл или нет
+// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅ
 bool Model::checkChanges(bool success)
 {
 	if (!success && is_edit_)
@@ -28,7 +28,7 @@ bool Model::checkChanges(bool success)
 	screen_.~View();
 	return true;
 }
-// поиск длины слова под курсором, используется для копирования слова
+// пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
 int Model::wordUnderTheCursor()
 {
 	int cur_x = cursor_.get_x();
@@ -68,19 +68,19 @@ void Model::copyWord()
 	int word_len = wordUnderTheCursor();
 	copied_line_ = MyString(screen_content_[file_idx_].substr(cursor_.get_x(), word_len));
 }
-// Отображает текст измененный
+// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 void Model::showFileContent()
 {
 	screen_.display(screen_content_, screen_idx_, cursor_, currentMode(), file_idx_, total_, cmd);
 }
-// удаление линии при вводе команды в навигации "yy"
+// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ "yy"
 void Model::clearLine()
 {
 	is_edit_ = true;
 	moveCursorStartLine();
 	screen_content_[file_idx_].erase(0, screen_content_[file_idx_].size());
 }
-// удаление буквы до или после курсора
+// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 void Model::deleteChar(bool back)
 {
 	is_edit_ = true;
@@ -114,14 +114,14 @@ void Model::pasteLine()
 		}
 	}
 }
-// вырезать линию
+// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
 void Model::cutLine()
 {
 	copyLine();
 	clearLine();
 	is_edit_ = true;
 }
-// вставить символ
+// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
 void Model::insert(int ch)
 {
 	is_edit_ = true;
@@ -162,7 +162,7 @@ void Model::insert(int ch)
 
 /*navigation buttons */
 
-// разделение одной большой строки на много мелких для  болеее красивого и полноценного вывода
+// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ  пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
 int Model::shiftCount()
 {
 	int shift = 0, i = screen_idx_, max_x = screen_.getMaxX();
@@ -172,7 +172,7 @@ int Model::shiftCount()
 	}
 	return shift;
 }
-// сеститься курсором врпаво
+// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
 void Model::moveCursorRight()
 {
 	int new_x = cursor_.get_x(), new_y = cursor_.get_y();
@@ -280,7 +280,7 @@ void Model::moveCursorDown()
 		cursor_.set_pos(new_x, new_y);
 	}
 }
-// переводит в самое начало файла (при нажатии в навигации gg)
+// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ (пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ gg)
 void Model::moveCursorFirstPage(int fidx)
 {
 	screen_idx_ = fidx;
@@ -288,7 +288,7 @@ void Model::moveCursorFirstPage(int fidx)
 	cursor_.set_pos(0, 0);
 	showFileContent();
 }
-// переводит в самый конец файла (G)
+// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ (G)
 void Model::moveCursorLastPage()
 {
 	if (total_ > screen_.getMaxLineOnScreen())
@@ -326,7 +326,7 @@ void Model::pageDown()
 }
 
 /*navigation command buttons*/
-// переходим на нужную строчку (15G - переход на 15-ую строчку)
+// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ (15G - пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ 15-пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ)
 void Model::goToNLine(int lineNum)
 {
 	if (lineNum > 0 && lineNum <= total_)
@@ -350,7 +350,7 @@ void Model::goToNLine(int lineNum)
 	}
 }
 
-// сдвинуть курсор в конец слова
+// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
 void Model::moveCursorTteotw()
 {
 	if (screen_content_[file_idx_][cursor_.get_x() + 1] == ' ')
@@ -367,7 +367,7 @@ void Model::moveCursorTteotw()
 	}
 }
 
-// сдвинуть курсор в начало члова
+// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
 void Model::moveCursorTtbotw()
 {
 	if (screen_content_[file_idx_][cursor_.get_x() - 1] == ' ')
@@ -421,13 +421,13 @@ void Model::openFile(const char *fileName)
 		showFileContent();
 	}
 }
-// присваиваем имя файла, который открыли
+// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 void Model::currentOpenFile(const char *fileName)
 {
 	file_name_ = fileName;
 	screen_.curOpenFile(fileName);
 }
-// чтение контента файла
+// пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
 void Model::parseMystring()
 {
 	screen_content_.clear();
@@ -441,7 +441,7 @@ void Model::parseMystring()
 	total_ = screen_content_.size();
 	file_idx_ = 0;
 }
-// при закрытии файла записываем все изменения в него
+// пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅ
 void Model::writeToFile(MyString fname, bool close)
 {
 	if (fname == "")
@@ -466,7 +466,7 @@ void Model::writeToFile(MyString fname, bool close)
 		resetFileContent();
 	}
 }
-// удаление пустой строки
+// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
 void Model::removeZeroLine()
 {
 	MyString current_string = screen_content_[file_idx_];
@@ -501,7 +501,7 @@ void Model::printHelp()
 14) num - go to the <num> line     28) h - show program help    34)  esc - return to navigation mode";
 	parseMystring();
 }
-// Переход в начала файла
+// пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
 void Model::resetFileContent()
 {
 	screen_content_ = buf_;
@@ -514,7 +514,7 @@ void Model::changeMode(WorkingMode newMode)
 {
 	mode_ = newMode;
 }
-// поиск, когда мы вводим "/"
+// пїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ "/"
 void Model::searchDown(MyString findStr, int len)
 {
 	if (!len)
@@ -554,7 +554,7 @@ void Model::searchDown(MyString findStr, int len)
 		}
 	}
 }
-// поиск следующего элемента (в поиске "n")
+// пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ (пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ "n")
 void Model::reDown()
 {
 	if (find_string_ != "")
@@ -604,7 +604,7 @@ void Model::searchUp(MyString findStr, int len)
 		}
 	}
 }
-// поиск следующего элемента (в поиске "N")
+// пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ (пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ "N")
 void Model::reUp()
 {
 	if (find_string_ != "")

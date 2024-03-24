@@ -16,8 +16,11 @@ else
 	RUN_CMD = ./$(EXECUTABLE)
 endif	
 
+LIB_DIR=C:\Users\Georgul\Desktop\OOP-5sem\lab3\PDCurses-3.9\wincon
+LIB_NAME=pdcurses
+LDFLAGS=-L$(LIB_DIR) -l$(LIB_NAME)
+
 CFLAGS=-Wall -Wextra -O3
-LDFLAGS=
 SOURCES=main.cpp MyString.cpp Adapter.cpp controller.cpp model.cpp View.cpp
 OBJECTS=$(SOURCES:.cpp=.o)
 

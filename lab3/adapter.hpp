@@ -3,7 +3,7 @@
 
 // Здесь поместите объявления классов, функций и других элементов вашего Adapter
 
-#include "curses/include/curses.h"
+#include "PDCurses-3.9/curses.h"
 #include "Cursor.hpp"
 
 class Adapter
