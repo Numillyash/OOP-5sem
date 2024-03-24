@@ -257,7 +257,7 @@ MyString &MyString::operator=(const string &rhs)
 MyString &MyString::operator=(const char rhs)
 {
     (*this).clear();
-    *this = MyString(1, rhs);
+    *this += MyString(1, rhs);
     return *this;
 }
 
@@ -276,6 +276,14 @@ char &MyString::operator[](size_t index)
 
 int MyString::compare(const MyString &rhs) const
 {
+    if ((*this).length() < rhs.length())
+    {
+        return -1;
+    }
+    else if ((*this).length() > rhs.length())
+    {
+        return 1;
+    }
     size_t minLen = std::min((*this).length(), rhs.length());
     for (size_t i = 0; i < minLen; ++i)
     {
@@ -287,14 +295,6 @@ int MyString::compare(const MyString &rhs) const
         {
             return 1;
         }
-    }
-    if ((*this).length() < rhs.length())
-    {
-        return -1;
-    }
-    else if ((*this).length() > rhs.length())
-    {
-        return 1;
     }
     return 0;
 }
@@ -329,15 +329,11 @@ bool MyString::operator>=(const MyString &rhs) const
     return (*this).compare(rhs) >= 0 ? true : false;
 }
 
-ostream &operator<<(ostream &os, const MyString &str)
+std::ostream &operator<<(std::ostream &os, const MyString &str)
 {
-    if ((str).empty())
-    {
-        os << "";
-        return os;
-    }
-    os << (str).data();
-    return os;
+    if (str.empty())
+        return os << "";
+    return os << str.c_str();
 }
 
 istream &operator>>(istream &is, MyString &str)
@@ -346,7 +342,8 @@ istream &operator>>(istream &is, MyString &str)
     char buffer[bufferSize];
 
     is.getline(buffer, bufferSize);
-    str = MyString(buffer);
+    (str).clear();
+    str += MyString(buffer);
 
     return is;
 }
@@ -361,7 +358,6 @@ void MyString::insert(size_t index, size_t count, char ch)
     {
         throw std::out_of_range("Index out of range");
     }
-
     size_t newLength = _length + count;
     if (newLength >= _capacity)
     {
@@ -395,7 +391,6 @@ void MyString::insert(size_t index, size_t count, char ch)
             _data[index + i] = ch;
         }
     }
-
     _length = newLength;
     _data[_length] = '\0';
 }
@@ -601,5 +596,260 @@ size_t MyString::find(const std::string &str) const
 size_t MyString::find(const std::string &str, size_t index) const
 {
     return find(str.c_str(), index);
+}
+#pragma endregion
+
+#pragma region Additional
+MyString::MyString(MyString &&other) noexcept
+    : _data(other._data), _length(other._length), _capacity(other._capacity)
+{
+    // Steal the resources from 'other'
+    other._data = nullptr;
+    other._length = 0;
+    other._capacity = 0;
+}
+
+MyString::MyString(int value)
+{
+    // Рассчитываем длину строки, необходимую для представления числа
+    int temp = value;
+    _data = new char[1];
+    _length = 0;
+    _capacity = 1;
+    _data[0] = '\0';
+
+    if (temp < 0)
+    {
+        temp = -temp;
+        insert(0, 1, '-');
+    }
+    if (temp == 0)
+        insert(0, 1, '0');
+    while (temp != 0)
+    {
+        if (value < 0)
+            insert(1, 1, '0' + temp % 10);
+        else
+            insert(0, 1, '0' + temp % 10);
+        temp /= 10;
+    }
+}
+MyString::MyString(float value)
+{
+    // Используем snprintf для преобразования значения типа float в строку
+    int written = snprintf(nullptr, 0, "%f", value);
+    _capacity = static_cast<size_t>(written) + 1; // +1 для '\0'
+    _data = new char[_capacity];
+    snprintf(_data, _capacity, "%f", value);
+    _length = strlen(_data);
+}
+char MyString::at(size_t index)
+{
+    if (index >= _length)
+    {
+        throw std::out_of_range("Index out of range");
+    }
+    return _data[index];
+}
+MyString &MyString::operator=(MyString &&rhs) noexcept
+{
+    if (this != &rhs)
+    {
+        // Очищаем текущие ресурсы
+        delete[] _data;
+
+        // Перемещаем ресурсы из rhs в текущий объект
+        _data = rhs._data;
+        _length = rhs._length;
+        _capacity = rhs._capacity;
+
+        // Обнуляем rhs
+        rhs._data = nullptr;
+        rhs._length = 0;
+        rhs._capacity = 0;
+    }
+    return *this;
+}
+
+std::ifstream &operator>>(std::ifstream &ifs, MyString &str)
+{
+    operator>>((std::istream &)ifs, str);
+    return ifs;
+}
+
+int containsLetters(const char *cstr)
+{
+    for (int i = 0; i < strlen(cstr); i++)
+    {
+        if ((cstr[i] > '9' || cstr[i] < '0') && cstr[i] != '-' && cstr[i] != '.')
+        {
+            return 0;
+        }
+    }
+
+    return 1;
+}
+
+static long str2subrange(
+    const char *s, char **endptr, int base,
+    long min, long max)
+{
+    long y = strtol(s, endptr, base);
+    if (y > max)
+    {
+        errno = ERANGE;
+        return max;
+    }
+
+    if (y < min)
+    {
+        errno = ERANGE;
+        return min;
+    }
+
+    return y;
+}
+
+int str2i(const char *s, char **endptr, int base)
+{
+#if INT_MAX == LONG_MAX && INT_MIN == LONG_MIN
+    return (int)strtol(s, endptr, base);
+#else
+    return (int)str2subrange(s, endptr, base, INT_MIN, INT_MAX);
+#endif
+}
+
+short str2short(const char *s, char **endptr, int base)
+{
+    return (short)str2subrange(s, endptr, base, SHRT_MIN, SHRT_MAX);
+}
+
+signed char str2schar(const char *s, char **endptr, int base)
+{
+    return (signed char)str2subrange(s, endptr, base, SCHAR_MIN, SCHAR_MAX);
+}
+
+int16_t str2int16(const char *s, char **endptr, int base)
+{
+    return (int16_t)str2subrange(s, endptr, base, INT16_MIN, INT16_MAX);
+}
+
+short MyString::to_short() const
+{
+    const char *cstr = this->c_str();
+    char *pEnd;
+
+    if (!containsLetters(cstr))
+    {
+        throw std::logic_error("invalid string, cannot convert");
+        return 0;
+    }
+
+    long result = str2schar(cstr, &pEnd, 10);
+
+    if ((result == SHRT_MAX || result == SHRT_MIN) && errno == ERANGE)
+    {
+        throw std::overflow_error("the value read is out of the range of representable values by a long");
+        return 0;
+    }
+
+    return result;
+}
+
+char MyString::to_char() const
+{
+    const char *cstr = this->c_str();
+    char *pEnd;
+
+    if (!containsLetters(cstr))
+    {
+        throw std::logic_error("invalid string, cannot convert");
+        return 0;
+    }
+
+    long result = str2schar(cstr, &pEnd, 10);
+
+    if ((result == SCHAR_MAX || result == SCHAR_MIN) && errno == ERANGE)
+    {
+        throw std::overflow_error("the value read is out of the range of representable values by a long");
+        return 0;
+    }
+
+    return result;
+}
+
+int MyString::to_int() const
+{
+    if (empty())
+    {
+        throw std::invalid_argument("Empty string cannot be converted to int");
+    }
+
+    const char *cstr = this->c_str();
+    char *pEnd;
+
+    if (!containsLetters(cstr))
+    {
+        throw std::invalid_argument("invalid string, cannot convert");
+        return 0;
+    }
+
+    long result = str2i(cstr, &pEnd, 10);
+
+    if ((result == INT_MAX || result == INT_MIN) && errno == ERANGE)
+    {
+        throw std::out_of_range("the value read is out of the range of representable values by a long");
+        return 0;
+    }
+
+    return result;
+}
+
+long MyString::to_long() const
+{
+    const char *cstr = this->c_str();
+    char *pEnd;
+
+    if (!containsLetters(cstr))
+    {
+        throw std::logic_error("invalid string, cannot convert");
+        return 0;
+    }
+
+    long result = strtol(cstr, &pEnd, 10);
+
+    if ((result == LONG_MAX || result == LONG_MIN) && errno == ERANGE)
+    {
+        throw std::overflow_error("the value read is out of the range of representable values by a long");
+        return 0;
+    }
+
+    return result;
+}
+
+float MyString::to_float() const
+{
+    if (empty())
+    {
+        throw std::invalid_argument("Empty string cannot be converted to int");
+    }
+    const char *cstr = this->c_str();
+    if (!containsLetters(cstr))
+    {
+        throw std::invalid_argument("invalid string, cannot convert");
+        return 0;
+    }
+    return (float)atof(cstr);
+}
+
+double MyString::to_double() const
+{
+    const char *cstr = this->c_str();
+    return atof(cstr);
+}
+
+size_t MyString::find_aho(const std::string &str) const
+{
+    return AC_find(this->c_str(), str.c_str());
 }
 #pragma endregion

@@ -1,7 +1,8 @@
 #ifndef MYSTRING_H
 #define MYSTRING_H
 
-#include "Types.h"
+#include "AhoCorasick.h"
+//
 
 class MyString
 {
@@ -93,6 +94,23 @@ public:
 
     // Константа, используемая для обозначения "подстрока не найдена"
     static const size_t npos = static_cast<size_t>(-1);
+#pragma endregion
+
+#pragma region Additional
+    MyString(MyString &&other) noexcept;
+    MyString(int value);
+    MyString(float value);
+    char at(size_t index);
+    MyString &operator=(MyString &&rhs) noexcept;
+    // friend ofstream &operator<<(ofstream &os, const MyString &str);
+    friend ifstream &operator>>(ifstream &is, MyString &str);
+    short to_short() const;
+    char to_char() const;
+    int to_int() const;
+    long to_long() const;
+    float to_float() const;
+    double to_double() const;
+    size_t find_aho(const std::string &str) const;
 #pragma endregion
 };
 

@@ -8,8 +8,8 @@
       "args": [],
       "stopAtEntry": false,
       "externalConsole": true,
-      "cwd": "c:/Users/Georgul/Desktop/OOP-5sem",
-      "program": "c:/Users/Georgul/Desktop/OOP-5sem/build/Debug/outDebug",
+      "cwd": "c:/Users/Georgul/Desktop/OOP-5sem/lab1",
+      "program": "c:/Users/Georgul/Desktop/OOP-5sem/lab1/build/Debug/outDebug",
       "MIMode": "gdb",
       "miDebuggerPath": "gdb",
       "setupCommands": [

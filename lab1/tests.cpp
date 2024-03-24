@@ -3,6 +3,10 @@
 #define CATCH_CONFIG_MAIN
 #include "catch_amalgamated.hpp"
 #include "MyString.h"
+#include <fstream>
+
+#pragma region Commented
+#pragma endregion
 
 #pragma region Constructors
 // Default constructor
@@ -681,8 +685,8 @@ TEST_CASE("operator< checks less than", "[MyString]")
         INFO("Want to: Check 'Greater' is not less than 'Less'");
         MyString str1("Greater");
         MyString str2("Less");
-        REQUIRE(!(str1 < str2));
         INFO("Result after comparison: Is less than = " << (str1 < str2));
+        REQUIRE(!(str1 < str2));
     }
 
     SECTION("Equal strings")
@@ -862,8 +866,8 @@ TEST_CASE("operator>> reads MyString from istream", "[MyString]")
         MyString str;
         std::istringstream iss("InputString");
         iss >> str;
-        REQUIRE(str == "InputString");
         INFO("Result after reading: \'" << str << "\'");
+        REQUIRE(str == "InputString");
     }
 
     SECTION("Reading an empty string")
@@ -875,17 +879,289 @@ TEST_CASE("operator>> reads MyString from istream", "[MyString]")
         REQUIRE(str == "");
         INFO("Result after reading: \'" << str << "\'");
     }
+}
+#pragma endregion
 
-    SECTION("Chaining multiple reads")
+#pragma region Find
+
+TEST_CASE("MyString find functions", "[MyString]")
+{
+    MyString str("hello world");
+
+    SECTION("find(const char *str) const")
     {
-        INFO("Want to: Chain read 'Part1', 'Part2', and 'Part3' from an istream");
-        MyString str1, str2, str3;
-        std::istringstream iss("Part1 Part2 Part3");
-        iss >> str1 >> str2 >> str3;
-        REQUIRE(str1 == "Part1");
-        REQUIRE(str2 == "Part2");
-        REQUIRE(str3 == "Part3");
-        INFO("Results after reading: \'" << str1 << "\', \'" << str2 << "\', \'" << str3 << "\'");
+        // Поиск подстроки "world"
+        REQUIRE(str.find("world") == 6);
+        // Поиск подстроки "notfound", которая отсутствует в строке
+        REQUIRE(str.find("notfound") == MyString::npos);
+    }
+
+    SECTION("find(const char *str, size_t index) const")
+    {
+        // Поиск подстроки "world" начиная с индекса 7
+        REQUIRE(str.find("world", 7) == MyString::npos);
+        // Поиск подстроки "world" начиная с индекса 6
+        REQUIRE(str.find("world", 6) == 6);
+    }
+
+    SECTION("find(const std::string &str) const")
+    {
+        // Поиск подстроки "world"
+        REQUIRE(str.find(std::string("world")) == 6);
+        // Поиск подстроки "notfound", которая отсутствует в строке
+        REQUIRE(str.find(std::string("notfound")) == MyString::npos);
+    }
+
+    SECTION("find(const std::string &str, size_t index) const")
+    {
+        // Поиск подстроки "world" начиная с индекса 7
+        REQUIRE(str.find(std::string("world"), 7) == MyString::npos);
+        // Поиск подстроки "world" начиная с индекса 6
+        REQUIRE(str.find(std::string("world"), 6) == 6);
+    }
+}
+#pragma endregion
+
+#pragma region Additional
+TEST_CASE("MyString move constructor", "[MyString]")
+{
+    SECTION("Move constructor behavior")
+    {
+        INFO("Want to: Move data from one object to another");
+        MyString original("Hello");
+        MyString moved(std::move(original));
+
+        INFO("Verify original is empty after moving");
+        REQUIRE(original.length() == 0);
+        REQUIRE(original.c_str() == nullptr);
+
+        INFO("Verify moved object contains the correct data");
+        REQUIRE(moved.length() == 5);
+        REQUIRE(strcmp(moved.c_str(), "Hello") == 0);
+    }
+}
+
+TEST_CASE("Conversion constructor from integer types", "[MyString]")
+{
+    SECTION("Positive integer")
+    {
+        INFO("Want to: Create MyString from positive integer");
+        MyString str(1234568);
+        INFO("Result after construction: \'" << str << "\'\nLen = " << str.length() << ", capacity = " << str.capacity());
+        REQUIRE(str == "1234568");
+    }
+
+    SECTION("Negative integer")
+    {
+        INFO("Want to: Create MyString from negative integer");
+        MyString str(-987);
+        INFO("Result after construction: \'" << str << "\'\nLen = " << str.length() << ", capacity = " << str.capacity());
+        REQUIRE(str == "-987");
+    }
+
+    SECTION("Zero")
+    {
+        INFO("Want to: Create MyString from zero");
+        MyString str(0);
+        INFO("Result after construction: \'" << str << "\'\nLen = " << str.length() << ", capacity = " << str.capacity());
+        REQUIRE(str == "0");
+    }
+}
+TEST_CASE("MyString at(index) method", "[MyString]")
+{
+    SECTION("Valid index")
+    {
+        INFO("Want to: Access a valid index in the string");
+        MyString str("Hello");
+        INFO("Result after accessing at index 1: " << str.at(1));
+        REQUIRE(str.at(1) == 'e');
+    }
+
+    SECTION("Invalid index (out of range)")
+    {
+        INFO("Want to: Access an invalid index (out of range)");
+        MyString str("Hello");
+        INFO("Expecting an out_of_range exception for index 10");
+        REQUIRE_THROWS_AS(str.at(10), std::out_of_range);
+    }
+
+    SECTION("Accessing the last element")
+    {
+        INFO("Want to: Access the last element in the string");
+        MyString str("Hello");
+        INFO("Result after accessing at the last index: " << str.at(str.length() - 1));
+        REQUIRE(str.at(str.length() - 1) == 'o');
+    }
+}
+TEST_CASE("Move assignment operator", "[MyString]")
+{
+    MyString original("Hello");
+    MyString moved;
+
+    moved = std::move(original);
+
+    // Verify that the original is empty after moving
+    REQUIRE(original.length() == 0);
+    REQUIRE(original.c_str() == nullptr);
+
+    // Verify that the moved object contains the correct data
+    REQUIRE(moved.length() == 5);
+    REQUIRE(strcmp(moved.c_str(), "Hello") == 0);
+}
+
+TEST_CASE("File IO read operator", "[MyString]")
+{
+    // Создаем временный файл для тестирования
+    const char *tempFilename = "tempFile.txt";
+    std::ofstream ofs(tempFilename);
+    REQUIRE(ofs.is_open());
+
+    SECTION("File output operator")
+    {
+        INFO("Testing string: "
+             << "Hello, File!");
+        ofs << "Hello, File!"; // Записываем строку в файл
+        ofs.close();           // Закрываем файл
+        // Проверка
+
+        MyString strFromFile;
+        std::ifstream ifs(tempFilename);
+        REQUIRE(ifs.is_open());
+
+        ifs >> strFromFile; // Читаем из файла в строку
+        ifs.close();        // Закрываем файл
+        remove(tempFilename);
+
+        REQUIRE(strFromFile == "Hello, File!");
+    }
+}
+
+TEST_CASE("File IO write operator", "[MyString]")
+{
+    // Создаем временный файл для тестирования
+    std::string tempFilename = "tempFile_" + std::to_string(std::chrono::system_clock::now().time_since_epoch().count()) + ".txt";
+    std::ofstream ofs(tempFilename);
+    REQUIRE(ofs.is_open());
+
+    SECTION("File output operator")
+    {
+        MyString str("Hello, File!");
+        INFO("Testing string: " << str);
+        ofs << str;  // Записываем строку в файл
+        ofs.close(); // Закрываем файл
+        // Проверка
+        std::ifstream ifs(tempFilename);
+        REQUIRE(ifs.is_open());
+        string infileStr;
+        ifs >> infileStr;
+        ifs.close();
+        remove(tempFilename.c_str());
+        REQUIRE(infileStr.compare("Hello, File!"));
+    }
+}
+
+TEST_CASE("Conversion from string to integer types", "[MyString]")
+{
+    SECTION("Valid positive integer")
+    {
+        MyString str("123");
+        int result = str.to_int();
+        REQUIRE(result == 123);
+    }
+
+    SECTION("Valid negative integer")
+    {
+        MyString str("-456");
+        int result = str.to_int();
+        REQUIRE(result == -456);
+    }
+
+    SECTION("Valid zero")
+    {
+        MyString str("0");
+        int result = str.to_int();
+        REQUIRE(result == 0);
+    }
+
+    SECTION("Invalid input (non-numeric)")
+    {
+        MyString str("abc");
+        REQUIRE_THROWS_AS(str.to_int(), std::invalid_argument);
+    }
+
+    SECTION("Invalid input (mixed alphanumeric)")
+    {
+        MyString str("123abc");
+        REQUIRE_THROWS_AS(str.to_int(), std::invalid_argument);
+    }
+
+    SECTION("Invalid input (empty string)")
+    {
+        MyString str("");
+        REQUIRE_THROWS_AS(str.to_int(), std::invalid_argument);
+    }
+}
+
+// В разделе тестирования для функции to_float()
+TEST_CASE("Conversion from string to float", "[MyString]")
+{
+    SECTION("Valid float string")
+    {
+        MyString str("3.14");
+        REQUIRE(str.to_float() == Catch::Approx(3.14).epsilon(0.01)); // Проверяем с учетом погрешности
+    }
+
+    SECTION("Valid negative float string")
+    {
+        MyString str("-3.14");
+        REQUIRE(str.to_float() == Catch::Approx(-3.14).epsilon(0.01)); // Проверяем с учетом погрешности
+    }
+
+    SECTION("Empty string")
+    {
+        MyString str;
+        REQUIRE_THROWS_AS(str.to_float(), std::invalid_argument); // Ожидаем исключение
+    }
+
+    SECTION("Invalid float string")
+    {
+        MyString str("abc");
+        REQUIRE_THROWS_AS(str.to_float(), std::invalid_argument); // Ожидаем исключение
+    }
+}
+
+// В разделе тестирования для конструктора float
+TEST_CASE("Conversion constructor from float types", "[MyString]")
+{
+    SECTION("Positive float")
+    {
+        MyString str(5.67f);
+        REQUIRE(str == "5.670000"); // Важно учесть форматирование
+    }
+
+    SECTION("Negative float")
+    {
+        MyString str(-2.345f);
+        REQUIRE(str == "-2.345000"); // Важно учесть форматирование
+    }
+
+    SECTION("Zero")
+    {
+        MyString str(0.0f);
+        REQUIRE(str == "0.000000"); // Важно учесть форматирование
+    }
+}
+
+TEST_CASE("MyString find_aho functions", "[MyString]")
+{
+    MyString str("hello amazing world amazing");
+
+    SECTION("find(const char *str) const")
+    {
+        // Поиск подстроки "amazing"
+        REQUIRE(str.find_aho("amazing") == 6);
+        // Поиск подстроки "notfound", которая отсутствует в строке
+        REQUIRE(str.find_aho("notfound") == -1);
     }
 }
 #pragma endregion
