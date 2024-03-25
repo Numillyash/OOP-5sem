@@ -1,11 +1,13 @@
-#pragma once
+#ifndef INPUT_H
+#define INPUT_H
+
 #include "config.h"
 
 // Exist
-// s m a x0 c n 
+// s m a x0 c n
 // array:
 // a c n m s x0
-// 
+//
 // cn cx m
 // m
 // inp
@@ -21,4 +23,5 @@
 #define lcg "lcg"
 #define test "test"
 
-int check_input(WORK_MODE* wm, ull* array, char* inp_file);
+int check_input(WORK_MODE *wm, ull *array, char *inp_file);
+#endif

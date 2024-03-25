@@ -293,7 +293,7 @@ ull getMean(char* inp_file)
 		exit(EXIT_SUCCESS);
 	}
 
-	ull count = 0, mean, now;
+	ull count = 0, mean = 0, now;
 	char* bin_num[70];
 
 	while (fgets(bin_num, 66, inp) != NULL)

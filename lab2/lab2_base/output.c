@@ -36,7 +36,7 @@ void save_bin(ull number)
 	fprintf(file, "%s\n", st);
 }
 
-void save_text(char* str)
+void save_text(const char* str)
 {
 	fprintf(file, "%s\n", str);
 }

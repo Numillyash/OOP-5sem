@@ -2,7 +2,7 @@
 #define CONFIG_H
 
 #define _CRT_SECURE_NO_WARNINGS
-//#define DEBUG
+// #define DEBUG
 
 #include <stdio.h>
 #include <math.h>
@@ -27,7 +27,8 @@
 /// <summary>
 /// Exit codes for exit()
 /// </summary>
-enum EXIT_CODE {
+enum EXIT_CODE
+{
 	SUCCESS,
 	FAILURE,
 	ARGUMENT_FAILURE,
@@ -36,25 +37,31 @@ enum EXIT_CODE {
 };
 
 // work mode
-typedef enum {
+typedef enum
+{
 	GET_C,
 	GET_A,
 	LCG,
 	TEST
-}WORK_MODE;
+} WORK_MODE;
 
-enum {
+enum
+{
 	GET_C_AC = 4,
 	GET_A_AC = 2,
 	LCG_AC = 6,
 	TEST_AC = 2
-}WM_ARG_COUNT;
+} WM_ARG_COUNT;
 
 // fast funcs
-#define swap(a,b); b = a+b; a = b-a; b = b-a;
+#define swap(a, b) \
+	;              \
+	b = a + b;     \
+	a = b - a;     \
+	b = b - a;
 #ifdef _WIN32
 #else
-#define max(a,b) (a>b)? a : b
+#define max(a, b) (a > b) ? a : b
 #endif
 #define ull unsigned long long
 

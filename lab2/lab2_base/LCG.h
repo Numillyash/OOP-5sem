@@ -1,4 +1,5 @@
-#pragma once
+#ifndef LCG_H
+#define LCG_H
 #include "config.h"
 #include "output.h"
 
@@ -8,4 +9,5 @@ void get_a_wm(ull numbers[6]);
 
 void lcg_wm(ull numbers[6]);
 
-void test_wm(char* inp_file);
+void test_wm(char *inp_file);
+#endif
